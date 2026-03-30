@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana Beauty School — Register Your Future</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- International Telephone Input CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.10/build/css/intlTelInput.css">
+    <!-- Lenis Smooth Scroll Library -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#fdf2f2',
+                            DEFAULT: '#e6a8a8',
+                            dark: '#d48b8b',
+                            text: '#2d2d2d'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 8s ease-in-out infinite 2s',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(-3deg)' },
+                            '50%': { transform: 'translateY(-25px) rotate(3deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth Scroll Setup */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        .lenis.lenis-scrolling iframe { pointer-events: none; }
+
+        #cursor-dot {
+            position: fixed; top: 0; left: 0; width: 8px; height: 8px; 
+            background-color: #e6a8a8; border-radius: 50%; pointer-events: none; z-index: 9999;
+        }
+        #cursor-outline {
+            position: fixed; top: 0; left: 0; width: 40px; height: 40px; 
+            border: 1.5px solid rgba(230, 168, 168, 0.5); border-radius: 50%; 
+            pointer-events: none; z-index: 9998; transition: transform 0.15s ease-out;
+        }
+
+        .mesh-gradient {
+            background-color: #ffffff;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(353,100%,97%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(330,100%,97%,1) 0, transparent 50%);
+        }
+
+        .lipstick-obj {
+            filter: drop-shadow(15px 25px 30px rgba(0,0,0,0.12));
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .form-input {
+            width: 100%; padding: 1.25rem; background: #f9f9f9;
+            border-radius: 1rem; border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+        .form-input:focus {
+            background: white; border-color: #e6a8a8; outline: none;
+            box-shadow: 0 0 0 4px rgba(230, 168, 168, 0.1);
+        }
+
+        /* Custom Phone Input Styling to match Luxury UI */
+        .iti { width: 100%; display: block; }
+        .iti__country-list { 
+            border-radius: 1rem; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            border: none; 
+            padding: 0.5rem;
+            z-index: 60;
+        }
+        .iti__selected-flag {
+            background: #f9f9f9;
+            border-radius: 1rem 0 0 1rem;
+            padding-left: 1.25rem;
+        }
+
+        /* Custom Scrollbar for modern look */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #fafafa; }
+        ::-webkit-scrollbar-thumb { background: #e6a8a8; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-white text-brand-text overflow-x-hidden selection:bg-brand selection:text-white">
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 px-6 py-6 transition-all duration-500" id="header-nav">
+        <nav class="max-w-7xl mx-auto flex justify-between items-center py-4 px-10 bg-transparent rounded-full transition-all duration-500">
+            <a href="#" class="text-2xl font-bold tracking-tighter">ANA<span class="text-brand">.</span></a>
+            
+            <div class="hidden md:flex gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500">
+                <a href="#about" class="nav-link hover:text-brand transition-colors">About</a>
+                <a href="#courses" class="nav-link hover:text-brand transition-colors">Courses</a>
+                <a href="#gallery" class="nav-link hover:text-brand transition-colors">Portfolio</a>
+                <a href="#faq" class="nav-link hover:text-brand transition-colors">FAQ</a>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <a href="#register" class="nav-link bg-gray-900 text-white text-[10px] font-bold uppercase tracking-widest px-8 py-3 rounded-full hover:bg-brand transition-all shadow-lg">
+                    Register Now
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative min-h-screen mesh-gradient flex items-center pt-20 overflow-hidden">
+        
+        <!-- Realistic Floating Lipsticks -->
+        <div class="absolute top-[25%] left-[5%] w-24 h-48 animate-float lipstick-obj hidden lg:block">
+            <svg viewBox="0 0 100 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="25" y="140" width="50" height="100" rx="4" fill="#1a1a1a"/>
+                <rect x="25" y="115" width="50" height="25" fill="#c5a059"/>
+                <rect x="30" y="70" width="40" height="45" fill="#eee"/>
+                <path d="M30 70 L70 70 L70 40 C70 15, 30 15, 30 40 Z" fill="#b02a2a"/>
+                <path d="M30 70 C30 50, 45 45, 70 70" fill="#d93636" opacity="0.8"/>
+            </svg>
+        </div>
+
+        <div class="absolute bottom-[20%] right-[10%] w-20 h-40 animate-float-delayed lipstick-obj hidden lg:block" style="transform: rotate(20deg);">
+            <svg viewBox="0 0 100 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="25" y="140" width="50" height="100" rx="4" fill="#000"/>
+                <rect x="25" y="115" width="50" height="25" fill="#c5a059"/>
+                <rect x="30" y="70" width="40" height="45" fill="#f5f5f5"/>
+                <path d="M30 70 L70 70 L70 40 C70 15, 30 15, 30 40 Z" fill="#e6a8a8"/>
+                <path d="M30 70 C30 50, 45 45, 70 70" fill="#f2c4c4" opacity="0.8"/>
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div data-aos="fade-up" data-aos-duration="1500">
+                <span class="inline-block text-brand font-bold text-[11px] uppercase tracking-[0.5em] mb-8">Redefining Aesthetic Education</span>
+                <h1 class="text-6xl md:text-[9rem] font-medium leading-[0.85] tracking-tighter mb-12">
+                    Become a<br> <span class="italic font-serif text-brand">Pro-Certified</span> Makeup Artist
+                </h1>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="#register" class="nav-link bg-gray-900 text-white px-12 py-6 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-brand transition-all shadow-2xl">
+                        Claim Your Seat
+                    </a>
+                    <a href="https://t.me/@hanaismael" target="_blank" class="flex items-center gap-3 px-10 py-6 border border-gray-200 rounded-full hover:bg-gray-50 transition-all">
+                        <i class="fab fa-telegram text-sky-500 text-xl"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-widest">Contact Us Telegram</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="relative" data-aos="fade-right">
+                    <div class="aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1596415306605-cd93a20993a4?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-10 -right-10 glass-card p-10 rounded-3xl shadow-xl max-w-xs">
+                        <h4 class="text-2xl font-bold mb-2">12+ Years</h4>
+                        <p class="text-xs uppercase tracking-widest text-gray-400 font-bold">Of Industry Excellence</p>
+                    </div>
+                </div>
+                <div data-aos="fade-up">
+                    <h2 class="text-5xl font-bold tracking-tighter mb-8 leading-tight">Founded on Vision, <br><span class="italic font-serif text-brand">Guided by Expertise.</span></h2>
+                    <p class="text-gray-500 text-lg mb-10 leading-relaxed">
+                        Ana Beauty School isn't just a training center; it's a creative laboratory. Founded by Hana Ismael, an international celebrity aesthetician, we bridge the gap between technical skill and artistic intuition.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex gap-6 items-start">
+                            <div class="w-12 h-12 bg-brand/10 rounded-full flex items-center justify-center shrink-0">
+                                <i class="fas fa-award text-brand"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold mb-1">Elite Instructors</h5>
+                                <p class="text-sm text-gray-400">Learn from pros who work in high-fashion and clinical settings.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-32 bg-[#fafafa]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="text-brand font-bold text-[10px] uppercase tracking-[0.4em]">Programs</span>
+                <h2 class="text-5xl font-bold tracking-tighter mt-4">Curated Learning Paths</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 hover:shadow-xl transition-all group" data-aos="fade-up">
+                    <div class="w-16 h-16 bg-brand/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-brand group-hover:text-white transition-all">
+                        <i class="fas fa-brush text-xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Beginner Makeup</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">Master the fundamentals: skin prep, color theory, and natural day looks.</p>
+                    <div class="flex justify-between items-center pt-6 border-t border-gray-50">
+                        <div>
+                            <span class="block text-[10px] font-bold text-gray-300 uppercase">Duration</span>
+                            <span class="font-bold">4 Weeks</span>
+                        </div>
+                        <a href="#register" class="nav-link text-brand font-bold text-xs uppercase tracking-widest flex items-center gap-2">
+                            Enroll <i class="fas fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-gray-900 text-white p-10 rounded-[2.5rem] shadow-2xl hover:-translate-y-2 transition-all" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-8">
+                        <i class="fas fa-crown text-xl text-brand"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Professional Certification</h3>
+                    <p class="text-white/40 text-sm leading-relaxed mb-8">The complete masterclass covering bridal, editorial, and clinical aesthetics.</p>
+                    <div class="flex justify-between items-center pt-6 border-t border-white/5">
+                        <div>
+                            <span class="block text-[10px] font-bold text-white/20 uppercase">Duration</span>
+                            <span class="font-bold">12 Weeks</span>
+                        </div>
+                        <a href="#register" class="nav-link text-brand font-bold text-xs uppercase tracking-widest flex items-center gap-2">
+                            Enroll <i class="fas fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 hover:shadow-xl transition-all group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-brand/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-brand group-hover:text-white transition-all">
+                        <i class="fas fa-magic text-xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Bridal Artistry</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">Learn the high-pressure art of long-lasting, HD-ready wedding beauty.</p>
+                    <div class="flex justify-between items-center pt-6 border-t border-gray-50">
+                        <div>
+                            <span class="block text-[10px] font-bold text-gray-300 uppercase">Duration</span>
+                            <span class="font-bold">6 Weeks</span>
+                        </div>
+                        <a href="#register" class="nav-link text-brand font-bold text-xs uppercase tracking-widest flex items-center gap-2">
+                            Enroll <i class="fas fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="py-32 mesh-gradient">
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto glass-card rounded-[4rem] overflow-hidden shadow-2xl flex flex-col lg:flex-row">
+                <div class="lg:w-2/5 bg-gray-900 text-white p-12 md:p-20 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-4xl font-bold mb-6 tracking-tighter">Start Your <br><span class="text-brand">Professional</span> Journey.</h2>
+                        <p class="text-white/40 text-sm leading-relaxed">Fill out the form and our admissions coordinator will contact you within 24 hours.</p>
+                    </div>
+                    
+                    <div class="mt-12 space-y-6">
+                        <div class="flex items-center gap-4">
+                            <i class="fab fa-telegram text-sky-400"></i>
+                            <span class="text-[10px] font-bold uppercase tracking-widest">@AnaBeautyAdmin</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i class="fab fa-whatsapp text-emerald-400"></i>
+                            <span class="text-[10px] font-bold uppercase tracking-widest">+251 911 22 33 44</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-3/5 p-12 md:p-20 bg-white/50 backdrop-blur-sm">
+                    <form id="enrollForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Full Name</label>
+                                <input type="text" placeholder="Abebe Kebede" class="form-input" required>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Email</label>
+                                <input type="email" placeholder="example@email.com" class="form-input" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Phone Number</label>
+                            <input type="tel" id="phone" class="form-input" required>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Course Interest</label>
+                            <select class="form-input appearance-none bg-no-repeat bg-right" style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M2.5%204.5L6%208L9.5%204.5%22%20stroke%3D%22%232d2d2d%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E'); background-position: calc(100% - 1.5rem) center;">
+                                <option>Beginner Makeup</option>
+                                <option>Professional Certification</option>
+                                <option>Bridal Artistry</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-black text-white py-6 rounded-2xl font-bold uppercase tracking-[0.2em] hover:bg-brand transition-all shadow-xl">
+                            Submit Registration
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-32 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-5xl font-bold tracking-tighter">Common Questions</h2>
+            </div>
+            
+            <div class="space-y-4" data-aos="fade-up">
+                <div class="border border-gray-100 rounded-3xl overflow-hidden">
+                    <button class="w-full p-8 flex justify-between items-center text-left hover:bg-gray-50 transition-all font-bold" onclick="toggleFaq(this)">
+                        How long are the courses?
+                        <i class="fas fa-plus text-xs opacity-30"></i>
+                    </button>
+                    <div class="px-8 pb-0 max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="pb-8 text-gray-500 text-sm">Courses range from intensive 4-week workshops to our comprehensive 12-week professional certification program.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-32 pb-12 px-6">
+        <div class="container mx-auto">
+            <div class="grid lg:grid-cols-4 gap-12 mb-24">
+                <div class="lg:col-span-2">
+                    <a href="#" class="text-3xl font-bold tracking-tighter mb-8 block">ANA<span class="text-brand">.</span></a>
+                    <p class="text-white/40 max-w-xs text-sm leading-relaxed">The vanguard of aesthetic education in Ethiopia. Building the future of beauty.</p>
+                </div>
+                <div>
+                    <h5 class="text-[10px] font-bold uppercase tracking-widest text-brand mb-6">Contact</h5>
+                    <ul class="space-y-4 text-white/60 text-sm">
+                        <li>hello@anabeauty.et</li>
+                        <li>+251 911 22 33 44</li>
+                        <li>Bole, Addis Ababa</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+                <span class="text-[10px] tracking-[0.4em] text-white/20 uppercase">© 2026 ANA BEAUTY SCHOOL</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- International Telephone Input JS -->
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.10/build/js/intlTelInput.min.js"></script>
+    <script>
+        // Initialize Phone Input with Ethiopia default
+        const phoneInputField = document.querySelector("#phone");
+        const phoneInput = window.intlTelInput(phoneInputField, {
+            initialCountry: "et",
+            separateDialCode: true,
+            utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.10/build/js/utils.js",
+        });
+
+        // Smooth Scroll initialization with Lenis
+        const lenis = new Lenis({ 
+            duration: 1.5, 
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            smooth: true
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Link smooth scrolling interception
+        document.querySelectorAll('a.nav-link, .nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        lenis.scrollTo(target, {
+                            offset: -80,
+                            duration: 1.5
+                        });
+                    }
+                }
+            });
+        });
+
+        AOS.init({ once: false, duration: 1000 });
+
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+        let mouseX = 0, mouseY = 0, dotX = 0, dotY = 0, outlineX = 0, outlineY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            dotX += (mouseX - dotX) * 0.2;
+            dotY += (mouseY - dotY) * 0.2;
+            outlineX += (mouseX - outlineX) * 0.12;
+            outlineY += (mouseY - outlineY) * 0.12;
+            dot.style.transform = `translate(${dotX}px, ${dotY}px)`;
+            outline.style.transform = `translate(${outlineX - 16}px, ${outlineY - 16}px)`;
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header-nav');
+            if (window.scrollY > 100) {
+                header.querySelector('nav').classList.add('nav-scrolled');
+            } else {
+                header.querySelector('nav').classList.remove('nav-scrolled');
+            }
+        });
+
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.className = 'fas fa-plus text-xs opacity-30';
+            } else {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.className = 'fas fa-minus text-xs opacity-30';
+            }
+        }
+
+        document.getElementById('enrollForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerText = 'PROCESSING...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerText = 'SUCCESS! REDIRECTING...';
+                btn.classList.replace('bg-black', 'bg-emerald-500');
+                setTimeout(() => window.location.reload(), 1500);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
